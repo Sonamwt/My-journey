@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Me – Sonam Wangmo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7fb;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: #2b6cb0;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2b6cb0;
+            text-align: center;
+        }
+
+        p {
+            line-height: 1.7;
+            font-size: 1.05em;
+            color: #444;
+        }
+
+        .info {
+            margin-top: 20px;
+            background: #e8f0fe;
+            padding: 15px;
+            border-left: 5px solid #2b6cb0;
+            border-radius: 8px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            background-color: #2b6cb0;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        a:hover {
+            background-color: #1e4f8a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>👩‍💻 About Me</h1>
+    </header>
+
+    <main>
+        <p>Hello! My name is <strong>Sonam Wangmo</strong>. I’m from <strong>Tsirang Dzongkhag</strong> in Bhutan.</p>
+
+        <p>I am currently pursuing my studies at <strong>Samtse College of Education</strong>.  
+           Before joining college, I completed my schooling from <strong>Mendrelgang Central School</strong>.</p>
+
+        <div class="info">
+            <p>
+                I am passionate about learning, teaching, and using technology to make education engaging and meaningful.  
+                Through this learning journey website, I aim to reflect on my personal growth, skills, and academic milestones.
+            </p>
+        </div>
+
+        <div style="text-align:center;">
+            <a href="{% url 'learning_journey' %}">← Back to My Learning Journey</a>
+        </div>
+    </main>
+
+    <footer>
+        © {{ now|date:"Y" }} Sonam Wangmo Tamang · All Rights Reserved
+    </footer>
+</body>
+</html>

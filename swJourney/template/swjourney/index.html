@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Learning Journey</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* Basic Page Setup */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7fb;
+            color: #333;
+        }
+
+        header {
+            background-color: #2b6cb0;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        /* Journey cards */
+        .journey {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .journey:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+        }
+
+        .journey h2 {
+            color: #2b6cb0;
+            margin-top: 0;
+        }
+
+        .journey p {
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .journey small {
+            color: #777;
+            font-size: 0.9em;
+        }
+
+        .no-entries {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 40px;
+        }
+
+        a {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #2b6cb0;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            margin-top: 25px;
+            transition: background-color 0.3s;
+        }
+
+        a:hover {
+            background-color: #1e4f8a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9em;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>🌱 Sonam Wangmo’s Learning Journey</h1>
+    </header>
+
+    <main>
+        <p class="intro">
+            Welcome to my personal learning journal!  
+            Here I reflect on the skills and topics I’ve explored along my journey of growth.
+        </p>
+
+        {% for journey in journeys %}
+            <div class="journey">
+                <h2>{{ journey.title }}</h2>
+                <p>{{ journey.description }}</p>
+                <small>📅 Date: {{ journey.date }}</small>
+            </div>
+        {% empty %}
+            <p class="no-entries">No learning journey entries yet.</p>
+        {% endfor %}
+
+        <div style="text-align:center;">
+            <a href="{% url 'about_me' %}">About Me →</a>
+        </div>
+    </main>
+
+    <footer>
+        © {{ now|date:"Y" }} Sonam Wangmo Tamang · My Learning Journey
+    </footer>
+</body>
+</html>
